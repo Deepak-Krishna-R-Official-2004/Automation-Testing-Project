@@ -19,7 +19,7 @@ public class RegistrationTest extends BaseTest {
     public Object[][] registrationData() {
 
         String filePath =
-                "src/test/resources/LogInData Ecommerce.xlsx";
+                "src/test/resources/test-data.xlsx";
 
         String sheetName = "Registration Credentials";
 

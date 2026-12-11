@@ -3,13 +3,11 @@ package Base;
 import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
-import org.testng.Assert;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import DrivesFactory.DriverFactory;
-import Pages.LogInPage;
 import Utilities.ConfigReader;
 import Utilities.ScreenshotUtils;
 
@@ -50,14 +48,13 @@ public class BaseTest {
 
 	        );
 
-	        driver.get("https://u2jawz-o044rhvzc-arcadawebapps2.vercel.app/");
-	        
-	    
-	        
-	        
-	  
+	        driver.get(config.getProperty("baseUrl"));
 
-     
+	    }
+
+	    // Used by the report listener to attach a screenshot when a test fails
+	    public WebDriver getDriver() {
+	        return driver;
 	    }
 
 	    @AfterMethod

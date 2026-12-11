@@ -14,12 +14,12 @@ public class LoginTest extends BaseTest {
     // EXCEL DATA PROVIDER
     // =========================================================
 
-    @DataProvider(name = "Login Creadential")
+    @DataProvider(name = "Login Credentials")
     public Object[][] loginData() {
 
-        String filePath = "src/test/resources/LogInData Ecommerce.xlsx";
+        String filePath = "src/test/resources/test-data.xlsx";
 
-        String sheetName = "Login Creadential";
+        String sheetName = "Login Credentials";
 
         ExcelUtility excel =
                 new ExcelUtility(filePath, sheetName);
@@ -50,7 +50,7 @@ public class LoginTest extends BaseTest {
     // LOGIN TEST USING EXCEL DATA
     // =========================================================
 
-    @Test(dataProvider = "Login Creadential")
+    @Test(dataProvider = "Login Credentials")
     public void verifyLogin(
             String testCase,
             String email,
