@@ -27,9 +27,8 @@ public class BaseTest {
 	        driver = DriverFactory.getDriver(
 	                config.getProperty("browser"));
 
-	        if (Boolean.parseBoolean(
-	                config.getProperty("maximize"))) {
-
+	       if (System.getenv("CI") == null && Boolean.parseBoolean(
+        config.getProperty("maximize"))) {
 	            driver.manage().window().maximize();
 
 	        }
