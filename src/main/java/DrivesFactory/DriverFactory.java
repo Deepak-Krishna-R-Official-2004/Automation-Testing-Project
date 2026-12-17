@@ -4,7 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-
+import org.openqa.selenium.chrome.ChromeOptions;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class DriverFactory {
@@ -41,7 +41,14 @@ public class DriverFactory {
 
 	                WebDriverManager.chromedriver().setup();
 
-	                driver = new ChromeDriver();
+	               ChromeOptions options = new ChromeOptions();
+
+                   if (System.getenv("CI") != null) {
+                   options.addArguments("--headless=new");
+                   options.addArguments("--window-size=1920,1080");
+                                                                     }
+
+                  driver = new ChromeDriver(options);
 
 	                break;
 
