@@ -67,6 +67,7 @@ public class BaseTest {
 	                 String testName = result.getMethod().getMethodName();
 	  
 	                 ScreenshotUtils.captureScreenshot(driver, testName);
+	                 logFailureDiagnostics(testName);
 	             }
 
 	            driver.quit();
@@ -75,6 +76,23 @@ public class BaseTest {
 
 	    }
 
+ 
+	    // Prints what the browser actually saw, so a CI-only failure can be diagnosed from the log
+	    private void logFailureDiagnostics(String testName) {
+	        try {
+	            String body = driver.findElement(org.openqa.selenium.By.tagName("body")).getText();
+	            System.out.println("=== DIAG [" + testName + "] ===");
+	            System.out.println("URL   : " + driver.getCurrentUrl());
+	            System.out.println("TITLE : " + driver.getTitle());
+	            System.out.println("BODY  : " + body.substring(0, Math.min(body.length(), 600)).replace("\n", " | "));
+	            for (org.openqa.selenium.logging.LogEntry e :
+	                    driver.manage().logs().get(org.openqa.selenium.logging.LogType.BROWSER)) {
+	                System.out.println("CONSOLE " + e.getLevel() + ": " + e.getMessage());
+	            }
+	            System.out.println("=== END DIAG ===");
+	        } catch (Exception ex) {
+	            System.out.println("DIAG failed: " + ex.getMessage());
+	        }
+	    }
+
  }
-
-
