@@ -40,11 +40,41 @@ public class RegistrationTest extends BaseTest {
                 data[i - 1][j] =
                         excel.getCellData(i, j);
             }
+
+            // Column 1 is the email. Make it unique for this run,
+            // because the site only allows an email to be registered once.
+            data[i - 1][1] = makeUniqueEmail(
+                    String.valueOf(data[i - 1][1]));
         }
 
         excel.closeWorkbook();
 
         return data;
+    }
+
+
+    // =========================================================
+    // UNIQUE EMAIL FOR EVERY RUN
+    // =========================================================
+
+    // Created once per test run, so every row in the same run shares
+    // the stamp and each new run gets a different one
+    private static final String RUN_STAMP =
+            new java.text.SimpleDateFormat("yyyyMMddHHmmss")
+                    .format(new java.util.Date());
+
+    // valid123@email.com  ->  valid123_20261219101500@email.com
+    private static String makeUniqueEmail(String email) {
+
+        int at = email.indexOf('@');
+
+        if (at < 0) {
+            return email;
+        }
+
+        return email.substring(0, at)
+                + "_" + RUN_STAMP
+                + email.substring(at);
     }
 
 
