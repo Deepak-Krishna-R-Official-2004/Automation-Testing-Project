@@ -19,7 +19,7 @@
 
 Kartly is a demo e-commerce website that I created using AI and deployed on Vercel, so I could practise automation on a realistic shop: search, product pages, cart, checkout and user account.
 
-🔗 **Application under test:** https://u2jawz-o044rhvzc-arcadawebapps2.vercel.app/
+🔗 **Application under test:** https://kartly-marketplace-o7lw.arcada.app/
 
 This repository is the automation framework I wrote to test it.
 
